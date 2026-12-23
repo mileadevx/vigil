@@ -13,7 +13,7 @@ jobs:
   security-audit:
     name: Security Audit
     if: github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v7
 
@@ -58,7 +58,7 @@ jobs:
   # ============================================================================
   notify:
     name: Notify Results
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [security-audit]
     if: failure() && github.repository == 'Vigil-SOC/vigil'
     # `secrets` is not available in `if`, so it comes through env to be tested.

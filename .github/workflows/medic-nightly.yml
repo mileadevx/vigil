@@ -29,7 +29,7 @@ jobs:
   live-suites:
     name: Live Compose suites
     if: github.event_name == 'workflow_dispatch' || github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
@@ -55,7 +55,7 @@ jobs:
   evaluate:
     name: Evaluation
     if: github.event_name == 'workflow_dispatch' || github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v7
@@ -88,7 +88,7 @@ jobs:
   helm:
     name: Helm on kind (${{ matrix.cni }})
     if: github.event_name == 'workflow_dispatch' || github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 180
     strategy:
       fail-fast: false

@@ -57,7 +57,7 @@ jobs:
   helm-backups:
     name: Helm backups, restore point and restore on kind
     if: github.event_name == 'workflow_dispatch' || github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v7

@@ -43,7 +43,7 @@ jobs:
   cleanup:
     name: Clean up ${{ matrix.package.name }}
     if: github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
       packages: write          # delete package versions

@@ -24,7 +24,7 @@ on:
 jobs:
   lint:
     name: Lint and Template
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v7
 
@@ -120,7 +120,7 @@ jobs:
 
   chart-testing:
     name: chart-testing
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: lint
     steps:
       - uses: actions/checkout@v7

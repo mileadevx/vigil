@@ -43,7 +43,7 @@ jobs:
   check:
     name: Use case check on a local model
     if: github.event_name == 'workflow_dispatch' || github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 240
     steps:
       - uses: actions/checkout@v7

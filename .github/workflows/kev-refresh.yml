@@ -20,7 +20,7 @@ concurrency:
 jobs:
   refresh:
     if: github.repository == 'Vigil-SOC/vigil' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     steps:
       # An App token, not GITHUB_TOKEN: a PR opened with GITHUB_TOKEN doesn't
