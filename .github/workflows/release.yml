@@ -47,7 +47,7 @@ jobs:
     # org packages permissions a fork can't use; skipping keeps forks quiet if
     # a vX.Y.Z tag is ever pushed in one.
     if: github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       version: ${{ steps.v.outputs.version }}
     steps:
@@ -78,7 +78,7 @@ jobs:
   sign:
     name: Sign images
     needs: [build]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       packages: write          # push signatures to ghcr.io
       id-token: write          # keyless cosign signing
@@ -137,7 +137,7 @@ jobs:
   update-release:
     name: Annotate GitHub Release
     if: github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [version, build, sign]
     permissions:
       contents: write    # edit release body

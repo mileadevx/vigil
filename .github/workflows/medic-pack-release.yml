@@ -36,7 +36,7 @@ permissions:
 jobs:
   release:
     if: github.repository == 'Vigil-SOC/vigil' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     # Job-level so the daily call from medic-pack-refresh.yml queues in the same group
     # as a push; never cancelled, so two runs don't race on the branch.

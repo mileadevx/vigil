@@ -30,7 +30,7 @@ jobs:
   measure:
     name: Measure
     if: github.event_name == 'workflow_dispatch' || github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
@@ -62,7 +62,7 @@ jobs:
 
   notify:
     name: Notify on failure
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [measure]
     if: failure() && github.repository == 'Vigil-SOC/vigil'
     # `secrets` is not available in `if`, so it comes through env to be tested.

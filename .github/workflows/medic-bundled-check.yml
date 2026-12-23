@@ -18,7 +18,7 @@ permissions:
 jobs:
   bundled-file:
     name: Bundled file matches its Release
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     steps:
       # Depth 2: HEAD is the PR's merge commit and HEAD^1 the base it merges into.

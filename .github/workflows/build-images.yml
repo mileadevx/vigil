@@ -90,7 +90,7 @@ jobs:
   # ---------------------------------------------------------------------------
   prepare:
     name: Resolve commit and tags
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       sha: ${{ steps.p.outputs.sha }}
       short_sha: ${{ steps.p.outputs.short_sha }}
@@ -134,7 +134,7 @@ jobs:
 
   build-backend:
     name: Build backend image
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       digest: ${{ steps.push.outputs.digest }}   # the index digest cosign signs
     needs: [prepare]
@@ -204,7 +204,7 @@ jobs:
 
   build-daemon:
     name: Build daemon image
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       digest: ${{ steps.push.outputs.digest }}   # the index digest cosign signs
     needs: [prepare]
@@ -272,7 +272,7 @@ jobs:
 
   build-mcp-runner:
     name: Build MCP runner image
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       digest: ${{ steps.push.outputs.digest }}   # the index digest cosign signs
     needs: [prepare]
@@ -340,7 +340,7 @@ jobs:
 
   build-medic:
     name: Build Medic image
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       digest: ${{ steps.push.outputs.digest }}   # the index digest cosign signs
     needs: [prepare]
@@ -408,7 +408,7 @@ jobs:
 
   build-medic-gateway:
     name: Build Medic gateway image
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       digest: ${{ steps.push.outputs.digest }}   # the index digest cosign signs
     needs: [prepare]
@@ -476,7 +476,7 @@ jobs:
 
   build-medic-dockerproxy:
     name: Build Medic Docker proxy image
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       digest: ${{ steps.push.outputs.digest }}   # the index digest cosign signs
     needs: [prepare]
@@ -544,7 +544,7 @@ jobs:
 
   build-agent:
     name: Build agent image
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       digest: ${{ steps.push.outputs.digest }}   # the index digest cosign signs
     needs: [prepare]
@@ -607,7 +607,7 @@ jobs:
 
   smoke-test:
     name: Smoke test images
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [build-backend, build-daemon, build-agent, build-mcp-runner, build-medic, build-medic-gateway, build-medic-dockerproxy]
     permissions:
       packages: read
@@ -735,7 +735,7 @@ jobs:
   # ---------------------------------------------------------------------------
   publish:
     name: Publish chart and release list
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [prepare, build-backend, build-daemon, build-agent, build-mcp-runner, build-medic, build-medic-gateway, build-medic-dockerproxy, smoke-test]
     outputs:
       chart_digest: ${{ steps.chart.outputs.digest }}

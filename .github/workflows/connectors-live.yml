@@ -25,7 +25,7 @@ jobs:
   search-backends:
     name: Search backends (Docker)
     if: github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 30
     env:
       LIVE_CONNECTORS_REPORT: live-search-backends.json
@@ -71,7 +71,7 @@ jobs:
   opencti:
     name: OpenCTI (Docker)
     if: github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 30
     env:
       LIVE_CONNECTORS_REPORT: live-opencti.json
@@ -116,7 +116,7 @@ jobs:
   local:
     name: Keyless connectors
     if: github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 30
     env:
       LIVE_CONNECTORS_REPORT: live-local.json
@@ -167,7 +167,7 @@ jobs:
   free-tier:
     name: Free vendor tiers
     if: github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 30
     permissions:
       contents: read
@@ -236,7 +236,7 @@ jobs:
     name: Connector matrix
     if: always() && github.repository == 'Vigil-SOC/vigil'
     needs: [search-backends, opencti, local, free-tier]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -298,7 +298,7 @@ jobs:
 
   notify:
     name: Notify on failure
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [search-backends, opencti, local, free-tier]
     if: failure() && github.repository == 'Vigil-SOC/vigil'
     # `secrets` is not available in `if`, so it comes through env to be tested.

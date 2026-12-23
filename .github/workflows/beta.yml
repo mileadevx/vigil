@@ -35,7 +35,7 @@ jobs:
   check:
     name: Check main's head
     if: github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
       actions: read            # list the CI/CD Pipeline runs
@@ -124,7 +124,7 @@ jobs:
   sign:
     name: Sign images
     needs: [build]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       packages: write          # push signatures to ghcr.io
       id-token: write          # keyless cosign signing

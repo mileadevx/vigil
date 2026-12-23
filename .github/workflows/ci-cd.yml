@@ -21,7 +21,7 @@ jobs:
     # a failure. For pull_request events github.repository is the BASE repo, so
     # contributor PRs against Vigil-SOC/vigil still run CI as normal.
     if: github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v7
       
@@ -117,7 +117,7 @@ jobs:
   lint-frontend:
     name: Lint Frontend
     if: github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v7
       
@@ -143,7 +143,7 @@ jobs:
   check-generated-api-types:
     name: Generated API Types
     if: github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v7
 
@@ -184,7 +184,7 @@ jobs:
   check-shared-facts:
     name: Shared Facts
     if: github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v7
 
@@ -199,7 +199,7 @@ jobs:
   lint-docker:
     name: Lint Dockerfiles
     if: github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v7
       
@@ -227,7 +227,7 @@ jobs:
   build-agent-image:
     name: Agent Image
     if: github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v7
 
@@ -292,7 +292,7 @@ jobs:
   build-backend-image:
     name: Backend Image
     if: github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v7
 
@@ -337,7 +337,7 @@ jobs:
   build-daemon-image:
     name: Daemon Image
     if: github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v7
 
@@ -382,7 +382,7 @@ jobs:
   build-mcp-runner-image:
     name: MCP Runner Image
     if: github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v7
 
@@ -520,7 +520,7 @@ jobs:
   typecheck-agent-layer:
     name: Typecheck - Agent Layer
     if: github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v7
 
@@ -548,7 +548,7 @@ jobs:
   check-entity-key-agreement:
     name: Entity Key Agreement
     if: github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
       pull-requests: read
@@ -617,7 +617,7 @@ jobs:
   check-subject-agreement:
     name: Subject Agreement
     if: github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
       pull-requests: read
@@ -685,7 +685,7 @@ jobs:
   check-case-shell-agreement:
     name: Case Shell Agreement
     if: github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
       pull-requests: read
@@ -760,7 +760,7 @@ jobs:
   test-helm-install-schema:
     name: Helm Install Schema
     if: github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     services:
       postgres:
         # As the chart's own Postgres runs: its image, database and user, which
@@ -1334,7 +1334,7 @@ jobs:
   security-scan-python:
     name: Security Scan - Python
     if: github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v7
       
@@ -1365,7 +1365,7 @@ jobs:
   security-scan-npm:
     name: Security Scan - NPM
     if: github.repository == 'Vigil-SOC/vigil'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v7
       
@@ -1408,7 +1408,7 @@ jobs:
   # ============================================================================
   build-frontend:
     name: Build Frontend
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [lint-frontend]
     # Runs on PRs too, not just push. This is the only job that type-checks
     # (tsc); gating it to post-merge let type errors land on main. The
