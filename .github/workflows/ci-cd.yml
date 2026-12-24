@@ -456,7 +456,7 @@ jobs:
         #   - { os: ubuntu-24.04-arm, arch: aarch64 }   # arm64 Linux
         #   - { os: ubuntu-22.04,     arch: x86_64  }   # older glibc
         include:
-          - { os: ubuntu-latest, arch: x86_64 }
+          - { os: self-hosted, arch: x86_64 }
           - { os: macos-latest,  arch: arm64  }
     steps:
       - uses: actions/checkout@v7
