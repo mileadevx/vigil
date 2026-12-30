@@ -22,7 +22,7 @@ jobs:
   guard:
     # Canonical repo only, like the rest of CI.
     if: github.repository == 'Vigil-SOC/vigil'
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 5
     steps:
       # The PR's merge commit; the diff below is what the PR adds to its base.

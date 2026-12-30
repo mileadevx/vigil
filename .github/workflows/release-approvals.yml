@@ -41,7 +41,7 @@ permissions:
 jobs:
   release-approvals:
     if: github.repository == 'Vigil-SOC/vigil'
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 5
     steps:
       - name: Count approvals on a release PR

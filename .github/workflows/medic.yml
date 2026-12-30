@@ -54,7 +54,7 @@ jobs:
   # Medic's lint and its import fence (A3-1).
   medic-contracts:
     name: Medic contracts
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       # Full history: the pack diff needs the medic-core-v* tags and the merge base.
       - uses: actions/checkout@v7
@@ -116,7 +116,7 @@ jobs:
 
   medic-image:
     name: Medic image
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -169,7 +169,7 @@ jobs:
   # image it ships in.
   medic-gateway:
     name: Medic gateway
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -255,7 +255,7 @@ jobs:
   # then the image it ships in.
   medic-dockerproxy:
     name: Medic Docker proxy
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -352,11 +352,11 @@ jobs:
   # runs.
   medic-host-native:
     name: Medic host-native (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [self-hosted, macos-latest]
+        os: [ubuntu-latest, macos-latest]
     steps:
       - uses: actions/checkout@v7
 
@@ -390,7 +390,7 @@ jobs:
   medic-compose:
     name: Medic on Compose
     if: github.event_name == 'workflow_dispatch'
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v7
 

@@ -24,7 +24,7 @@ on:
 jobs:
   lint:
     name: Lint and Template
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -120,7 +120,7 @@ jobs:
 
   chart-testing:
     name: chart-testing
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     needs: lint
     steps:
       - uses: actions/checkout@v7

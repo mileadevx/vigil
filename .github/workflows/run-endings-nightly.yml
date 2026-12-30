@@ -31,7 +31,7 @@ jobs:
   run-endings:
     name: Run endings
     if: github.event_name == 'workflow_dispatch' || github.repository == 'Vigil-SOC/vigil'
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
@@ -63,7 +63,7 @@ jobs:
 
   notify:
     name: Notify on failure
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     needs: [run-endings]
     if: failure() && github.repository == 'Vigil-SOC/vigil'
     # `secrets` is not available in `if`, so it comes through env to be tested.
